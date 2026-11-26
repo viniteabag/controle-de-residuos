@@ -1,0 +1,22 @@
+:root{font-family:Inter,system-ui,sans-serif;color:#172a29;background:#f0f5f3;font-size:16px;--green:#08634f;--muted:#506662;--border:#d7e5e0}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}.top{background:#103d36;color:white;display:flex;align-items:center;gap:24px;padding:14px max(20px,calc((100% - 1160px)/2));min-height:75px}.brand{display:flex;gap:11px;align-items:center;white-space:nowrap}.brand strong,.brand small{display:block}.brand small{color:#c4ded5}.brand-icon{background:#d2eee4;color:#135344;border-radius:10px;padding:8px 11px;font-size:24px}.top nav{display:flex;gap:7px;margin-left:auto}.top button{background:transparent;color:white;border-color:#72978c}.top nav button{border-color:transparent}.top nav button[aria-current]{background:#265c50}.top #logout{margin-left:auto}main{max-width:1200px;margin:auto;padding:36px 20px 60px}.heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}h1{font-size:clamp(1.65rem,4vw,2.3rem);letter-spacing:-.035em;margin:0 0 6px}h2{font-size:1.16rem;margin:0 0 6px}p{color:var(--muted);margin:0 0 12px;line-height:1.5}.heading p{margin:0}.card{background:white;border:1px solid var(--border);border-radius:15px;padding:22px;min-width:0}.metrics,.grid{display:grid;gap:16px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{border-top:4px solid #157760}.metric strong{display:block;font-size:clamp(1.35rem,3vw,2rem);margin:8px 0;overflow-wrap:anywhere}.metric span,.metric small{color:var(--muted)}.bars{display:grid;gap:13px;margin-top:20px}.bar-label{display:flex;justify-content:space-between;gap:10px;font-size:.91rem}.bar-label strong{white-space:nowrap}.track{margin-top:6px;background:#e9f1ee;border-radius:6px;height:9px;overflow:hidden}.fill{height:100%;background:#117b62;border-radius:6px}.orange .fill{background:#ad5a21}.history{margin-top:16px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:.9rem}th,td{padding:12px 10px;border-bottom:1px solid var(--border)}th{background:#f0f5f3;white-space:nowrap}td button+button{margin-left:5px}td small{display:block;color:var(--muted)}.login{max-width:440px;margin:35px auto}form{display:grid;gap:12px;margin-top:14px}form button{justify-self:start}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:grid;gap:5px;font-weight:600;font-size:.92rem}input,select,button{font:inherit;border-radius:8px;border:1px solid #aabfb8;padding:9px 11px;min-width:0}input,select{background:#fff;color:inherit;width:100%}button{cursor:pointer;font-weight:650;background:white;color:#134c40}button:disabled{cursor:wait;opacity:.55}.primary{background:var(--green);border-color:var(--green);color:white}button:hover:not(:disabled){filter:brightness(.92)}:focus-visible{outline:3px solid #d88b38;outline-offset:2px}#notice{background:#dbefe6;border:1px solid #bad9cb;padding:11px 14px;border-radius:9px;color:#154b3c}#notice[data-error=true]{background:#fff0e8;border-color:#e6c1ad;color:#773614}@media(max-width:720px){.top{flex-wrap:wrap;gap:10px}.top nav{order:3;margin:0;width:100%}.grid,.metrics{grid-template-columns:1fr}main{padding-top:24px}.heading{align-items:flex-start}.card{padding:16px}}
+
+/* Verde, amarelo e azul inspirados na identidade visual da Petrobras. */
+:root {
+  background: #f3f7f5;
+  color: #123528;
+  --green: #007a49;
+  --muted: #426157;
+  --border: #d3e4dc;
+}
+.top { background: #005640; border-bottom: 4px solid #ffcf29; }
+.brand-icon { background: #ffcf29; color: #005640; }
+.top nav button[aria-current] { background: #087658; }
+.top button { border-color: #9ccabe; }
+.metric { border-top-color: #00844b; }
+.metric:nth-child(2) { border-top-color: #d2a100; }
+.metric:nth-child(3) { border-top-color: #0876a2; }
+.fill { background: #00844b; }
+.orange .fill { background: #c99200; }
+:focus-visible { outline-color: #0876a2; }
+.text-button { border: 0; padding-left: 0; margin-top: 12px; text-decoration: underline; }

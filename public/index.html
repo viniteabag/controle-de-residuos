@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estoque de resíduos | CATRE V2</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="brand-icon" aria-hidden="true">▤</span><div><strong>Controle CATRE V2</strong><small>Estoque de resíduos</small></div></div>
+<nav id="nav" hidden aria-label="Navegação"><button data-view="dashboard" aria-current="page">Visão geral</button><button data-view="admin">Administração</button></nav>
+<button id="logout" class="outline" hidden>Sair</button>
+</header>
+<main>
+<p id="notice" role="status" hidden></p>
+<section id="access" class="card login">
+<h1>Acesso ao Controle CATRE</h1>
+<p>Entre com a conta convidada pelo administrador.</p>
+<form id="signin"><label>E-mail<input name="email" type="email" autocomplete="username" required></label>
+<label>Senha<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">Entrar</button></form>
+<form id="reset-request" hidden><label>E-mail<input name="email" type="email" autocomplete="username" required></label><button class="primary">Enviar link de recuperação</button></form>
+<button id="reset-toggle" class="text-button" type="button">Esqueci minha senha</button>
+<form id="new-password" hidden><label>Nova senha<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><button class="primary">Salvar senha</button></form>
+</section>
+<p id="local-note" hidden>O estoque e os PDFs ficam neste navegador.</p>
+<section id="dashboard" hidden>
+<div class="heading"><div><h1>Visão geral do estoque</h1><p>Saldo atual por tipo de resíduo.</p></div><button id="refresh" class="outline">Atualizar painel</button></div>
+<div class="metrics">
+<article class="card metric"><span>Peso armazenado</span><strong id="kg">—</strong><small id="ton"></small></article>
+<article class="card metric"><span>Unidades armazenadas</span><strong id="units">—</strong><small>Embalagens e outros resíduos por unidade</small></article>
+<article class="card metric"><span>Tipos com saldo</span><strong id="types">—</strong><small>Resíduos com estoque disponível</small></article>
+</div>
+<div class="grid charts">
+<article class="card"><h2>Estoque por peso</h2><p>Distribuição em quilogramas</p><div id="weight-chart" class="bars"></div></article>
+<article class="card"><h2>Estoque por quantidade</h2><p>Distribuição em unidades</p><div id="unit-chart" class="bars orange"></div></article>
+</div>
+</section>
+<section id="admin" hidden>
+<div class="heading"><div><h1>Administração</h1><p>Cadastre resíduos, movimente o estoque e acompanhe os tickets.</p></div></div>
+<div class="grid">
+<article class="card"><h2>Importar ticket da balança</h2><p>O sistema identifica o resíduo pelo campo Produto. Se for um produto novo, cria o cadastro em kg e lança a entrada automaticamente.</p>
+<form id="upload"><label>Ticket em PDF<input name="ticket" type="file" accept="application/pdf,.pdf" required></label><button class="primary">Importar PDF</button></form></article>
+<article class="card"><h2>Cadastrar resíduo</h2><form id="residue"><label>Nome do resíduo<input name="name" maxlength="150" required></label><label>Controle por<select name="unit"><option value="kg">Peso (kg)</option><option value="un">Quantidade (un)</option></select></label><button class="primary">Cadastrar</button></form></article>
+<article class="card"><h2>Lançamento manual</h2><form id="movement"><label>Resíduo<select name="residue" required></select></label><div class="fields"><label>Movimentação<select name="direction"><option value="1">Entrada</option><option value="-1">Saída para destinação</option></select></label><label id="amount-label">Valor<input name="amount" type="number" min="0.001" step="0.001" max="999999999999.999" required></label></div><label>Referência ou observação<input name="note" maxlength="300"></label><button class="primary">Registrar movimento</button></form></article>
+</div>
+<article class="card history"><div class="heading"><div><h2>Últimas entradas de documentos</h2><p>Consulte o PDF e desfaça lançamentos quando necessário.</p></div></div><div id="tickets" class="scroll"></div></article>
+<article class="card history"><h2>Movimentações recentes</h2><div id="movements" class="scroll"></div></article>
+</section>
+</main>
+</body>
+</html>
